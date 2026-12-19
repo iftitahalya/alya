@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purple Hours | Iftitah Aliyya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #240c36;
+      --plum-soft: #3a1654;
+      --orchid: #8e44ad;
+      --lilac: #d4b2f0;
+      --pink: #ff5fa2;
+      --blush: #ffe3f1;
+      --ink: #2b1238;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--blush);
+      background: radial-gradient(circle at 15% 0%, #5a1f7d 0%, transparent 45%),
+                  radial-gradient(circle at 90% 30%, #7a1f5c 0%, transparent 40%),
+                  var(--plum);
+      background-attachment: fixed;
+    }
+    a { color: var(--pink); }
+    a:hover { color: var(--blush); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, audio:focus-visible {
+      outline: 3px solid var(--blush);
+      outline-offset: 3px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* top nav */
+    .nav { padding: 18px 0; border-bottom: 2px dashed rgba(212,178,240,.35); }
+    .nav .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; }
+    .brand { font-family: "Caveat", cursive; font-size: 30px; color: var(--pink); text-decoration: none; }
+    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+    .nav li a { color: var(--lilac); text-decoration: none; font-weight: 500; }
+    .nav li a:hover { color: var(--pink); text-decoration: underline; }
+
+    /* hero */
+    .hero { padding: 54px 0 40px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+    .hero h1 {
+      font-family: "Caveat", cursive;
+      font-size: clamp(54px, 9vw, 104px);
+      line-height: .95;
+      margin: 0 0 14px;
+      color: var(--blush);
+      text-shadow: 4px 4px 0 var(--orchid);
+      transform: rotate(-2deg);
+    }
+    .hero .tagline { font-size: 20px; max-width: 30ch; color: var(--lilac); margin: 0 0 22px; }
+    .id-card {
+      background: var(--blush);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 16px 20px;
+      display: inline-block;
+      box-shadow: 6px 6px 0 var(--pink);
+      transform: rotate(1deg);
+    }
+    .id-card p { margin: 2px 0; }
+    .id-card b { color: var(--orchid); }
+
+    .portrait {
+      justify-self: center;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+    }
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 50%;
+      background: var(--lilac);
+      border: 6px solid var(--blush);
+      box-shadow: 10px 10px 0 var(--orchid), 0 0 0 14px var(--pink);
+      margin: 14px 0 0;
+    }
+    .portrait .cap {
+      display: inline-block;
+      margin-top: 30px;
+      font-family: "Caveat", cursive;
+      font-size: 28px;
+      color: var(--plum);
+      background: var(--blush);
+      padding: 2px 18px;
+      transform: rotate(-3deg);
+      box-shadow: 3px 3px 0 var(--pink);
+    }
+
+    /* sections */
+    section { padding: 42px 0; }
+    h2 {
+      font-family: "Caveat", cursive;
+      font-size: 46px;
+      line-height: 1.05;
+      margin: 0 0 18px;
+      color: var(--pink);
+    }
+    .paper {
+      background: rgba(255, 227, 241, .07);
+      border: 2px solid rgba(212, 178, 240, .4);
+      border-radius: 4px;
+      padding: 26px 28px;
+    }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+
+    ul.hobbies, ul.edu { margin: 0; padding-left: 22px; }
+    ul.hobbies li, ul.edu li { margin-bottom: 10px; }
+    ul.contact { list-style: none; margin: 0; padding: 0; }
+    ul.contact li { margin-bottom: 10px; overflow-wrap: anywhere; }
+
+    /* music */
+    .music { background: linear-gradient(135deg, var(--orchid), #b0307a); border-radius: 6px; padding: 30px 28px; box-shadow: 8px 8px 0 rgba(0,0,0,.35); color: #fff; }
+    .music h2 { color: #fff; }
+    .music a { color: #fff; }
+    .music ol { margin: 0 0 20px; padding-left: 26px; font-size: 21px; font-weight: 700; }
+    .music ol li { margin-bottom: 6px; }
+    .music ol span { font-weight: 400; font-size: 16px; opacity: .9; }
+    .album { margin: 0 0 22px; max-width: 520px; }
+    .album img { display: block; width: 100%; height: auto; border: 5px solid #fff; box-shadow: 6px 6px 0 rgba(0,0,0,.35); transform: rotate(-1deg); }
+    .album figcaption { font-family: "Caveat", cursive; font-size: 24px; margin-top: 10px; }
+    .player-label { font-family: "Caveat", cursive; font-size: 28px; margin: 6px 0 6px; }
+    audio { width: 100%; max-width: 520px; }
+    .note { font-size: 14px; opacity: .85; margin-top: 10px; }
+
+    /* table */
+    .tablewrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; background: rgba(255,227,241,.06); }
+    td { border: 1px solid rgba(212,178,240,.45); padding: 11px 16px; vertical-align: top; }
+    tr td:first-child { width: 34%; font-weight: 700; color: var(--pink); background: rgba(142,68,173,.25); }
+
+    /* form */
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 5px; color: var(--lilac); }
+    input, textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: var(--blush);
+      border: 2px solid var(--orchid);
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    button {
+      font: inherit; font-weight: 700;
+      background: var(--pink); color: var(--plum);
+      border: 0; border-radius: 4px;
+      padding: 12px 26px; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--orchid);
+    }
+    button:hover { background: var(--blush); }
+    button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--orchid); }
+    #thanks { margin-top: 16px; font-weight: 700; color: var(--blush); min-height: 1.6em; }
+
+    footer { text-align: center; padding: 34px 0 44px; color: var(--lilac); border-top: 2px dashed rgba(212,178,240,.35); }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 760px) {
+      .hero .wrap, .two { grid-template-columns: 1fr; }
+      .portrait { order: -1; max-width: 260px; }
+      .paper { padding: 20px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">Purple Hours</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#facts">Facts</a></li>
+        <li><a href="#school">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Hi, I'm Iftitah.</h1>
+        <p class="tagline">Informatics student, playlist curator, and a big fan of anything purple.</p>
+        <div class="id-card">
+          <p><b>Name:</b> Iftitah Aliyya</p>
+          <p><b>Student ID (NIM):</b> 60200126031</p>
+          <p><b>Class:</b> F</p>
+          <p><b>Study program:</b> Teknik Informatika</p>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="profile.png" width="799" height="799" alt="Profile photo of Iftitah Aliyya">
+        <div class="cap">that's me :)</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section id="about">
+      <h2>About me</h2>
+      <div class="paper">
+        <p>I'm a student in the Informatics Engineering program, still learning how websites, code, and computers actually work. This page is my first real HTML project, so it's a mix of my profile, my portfolio, and the music I keep on repeat.</p>
+        <p>When I'm not in front of a screen, I'm probably listening to a song for the tenth time in a row.</p>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <h2>What I do for fun</h2>
+      <div class="paper">
+        <ul class="hobbies">
+          <li><a href="https://www.oliviarodrigo.com" target="_blank" rel="noopener">Listening to Olivia Rodrigo</a> on repeat, especially late at night</li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn/HTML" target="_blank" rel="noopener">Learning HTML and web basics</a> for class and for myself</li>
+          <li><a href="https://www.youtube.com/@OliviaRodrigo" target="_blank" rel="noopener">Watching music videos</a> and live performances</li>
+          <li><a href="https://www.pinterest.com" target="_blank" rel="noopener">Collecting purple and pink aesthetics</a> on Pinterest</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="music">
+      <div class="music">
+        <h2>My top songs by Olivia Rodrigo</h2>
+        <ol>
+          <li>The Cure</li>
+          <li>Purple</li>
+          <li>Honeybee</li>
+        </ol>
+        <figure class="album">
+          <img src="album.jpg" width="588" height="330" alt="Olivia Rodrigo album photo with a heart carved into a tree trunk">
+          <figcaption>My favorite album photo</figcaption>
+        </figure>
+        <p class="player-label">Now playing: Purple</p>
+        <!-- Put your mp3 in the same folder as this file and name it purple.mp3 -->
+        <audio controls preload="none">
+          <source src="purple.mp3" type="audio/mpeg">
+          Your browser does not support the audio player.
+        </audio>
+        <p class="note">Press play to listen. If nothing plays, make sure purple.mp3 is in the same folder as this page.</p>
+      </div>
+    </section>
+
+    <section id="facts">
+      <h2>Quick facts</h2>
+      <div class="tablewrap">
+        <table>
+          <tr>
+            <td>Favorite color</td>
+            <td>Purple, with a little pink on the side</td>
+          </tr>
+          <tr>
+            <td>Favorite artist</td>
+            <td>Olivia Rodrigo</td>
+          </tr>
+          <tr>
+            <td>Song of the moment</td>
+            <td>Purple</td>
+          </tr>
+          <tr>
+            <td>Currently learning</td>
+            <td>HTML, the basics of web development</td>
+          </tr>
+          <tr>
+            <td>Study program</td>
+            <td>Teknik Informatika, class F</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="school">
+      <h2>Where I studied</h2>
+      <div class="paper">
+        <ul class="edu">
+          <li>SDN 049 Lemo (elementary school)</li>
+          <li>MTs Sheik Hasan Yamani (junior high school)</li>
+          <li>MAN 1 Polewali Mandar (senior high school)</li>
+          <li>Teknik Informatika (current university program)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Say hi</h2>
+      <div class="two">
+        <div class="paper">
+          <p>Find me here:</p>
+          <ul class="contact">
+            <li>Email: <a href="mailto:iftitahaliyya@gmail.com">iftitahaliyya@gmail.com</a></li>
+            <li>Instagram: <a href="https://www.instagram.com/iftalyh_?evlk=NXE3bnp0bnNpaTZ2" target="_blank" rel="noopener">@iftalyh_</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/iftitah-aliyya-411b44377?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">Iftitah Aliyya</a></li>
+          </ul>
+        </div>
+
+        <div class="paper">
+          <p>Or leave me a message:</p>
+          <form id="msgform" action="#" method="post">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="field">
+              <label for="nim">NIM</label>
+              <input type="text" id="nim" name="nim" inputmode="numeric" required>
+            </div>
+            <div class="field">
+              <label for="kelas">Class</label>
+              <input type="text" id="kelas" name="kelas" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit">Send message</button>
+            <p id="thanks" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Made by Iftitah Aliyya, NIM 60200126031, Class F</p>
+      <p>Teknik Informatika | HTML practicum project</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("msgform").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var who = document.getElementById("name").value;
+      document.getElementById("thanks").textContent = "Thanks, " + who + "! Your message has been sent.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
